@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jason Arment — Data Science Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0d1117; --surface: #161b22; --border: #21262d;
+      --accent: #58a6ff; --accent2: #3fb950; --text: #e6edf3;
+      --muted: #8b949e; --tag-bg: #1f2937; --tag-text: #93c5fd; --radius: 10px;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; font-size: 16px; line-height: 1.7; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(13,17,23,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .nav-logo { font-weight: 700; font-size: 1rem; color: var(--text); }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 80px 0; }
+    #hero { padding: 100px 0 80px; border-bottom: 1px solid var(--border); }
+    .hero-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent2); margin-bottom: 1rem; letter-spacing: 0.05em; }
+    .hero-name { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.1; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    .hero-name span { color: var(--accent); }
+    .hero-tagline { font-size: 1.15rem; color: var(--muted); max-width: 600px; margin-bottom: 2.5rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1.4rem; border-radius: 6px; font-size: 0.9rem; font-weight: 600; transition: all 0.2s; cursor: pointer; }
+    .btn-primary { background: var(--accent); color: #0d1117; }
+    .btn-primary:hover { background: #79b8ff; text-decoration: none; }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); background: transparent; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .section-label { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--accent2); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .section-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.75rem; letter-spacing: -0.01em; }
+    .section-subtitle { color: var(--muted); max-width: 580px; margin-bottom: 3rem; font-size: 0.95rem; }
+    #featured { border-bottom: 1px solid var(--border); }
+    .featured-grid { display: grid; gap: 1.5rem; }
+    .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; transition: border-color 0.2s, transform 0.2s; display: grid; grid-template-rows: auto 1fr auto auto; gap: 1rem; }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .project-card.featured-1 { border-left: 3px solid #f78166; }
+    .project-card.featured-2 { border-left: 3px solid var(--accent); }
+    .project-card.featured-3 { border-left: 3px solid var(--accent2); }
+    .project-number { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--muted); }
+    .project-title { font-size: 1.25rem; font-weight: 700; color: var(--text); margin-bottom: 0.25rem; }
+    .project-business { font-size: 0.82rem; color: var(--muted); font-style: italic; }
+    .project-desc { color: var(--muted); font-size: 0.92rem; line-height: 1.7; }
+    .project-result { background: rgba(63,185,80,0.08); border: 1px solid rgba(63,185,80,0.2); border-radius: 6px; padding: 0.6rem 1rem; font-size: 0.85rem; color: var(--accent2); font-weight: 500; }
+    .project-result span { color: var(--muted); font-weight: 400; margin-right: 0.4rem; }
+    .project-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 20px; font-family: 'JetBrains Mono', monospace; }
+    .project-link { font-size: 0.85rem; font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 0.3rem; white-space: nowrap; }
+    .project-link:hover { text-decoration: underline; }
+    #projects { border-bottom: 1px solid var(--border); }
+    .all-projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .mini-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; transition: border-color 0.2s; display: flex; flex-direction: column; gap: 0.6rem; }
+    .mini-card:hover { border-color: var(--muted); }
+    .mini-card-header { display: flex; justify-content: space-between; align-items: flex-start; }
+    .mini-title { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .mini-icon { font-size: 1.1rem; flex-shrink: 0; margin-left: 0.5rem; }
+    .mini-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.6; flex: 1; }
+    .mini-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .mini-tag { background: var(--tag-bg); color: var(--muted); font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 20px; }
+    .mini-link { font-size: 0.8rem; font-weight: 600; color: var(--accent); margin-top: 0.25rem; }
+    #skills { border-bottom: 1px solid var(--border); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem; }
+    .skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; }
+    .skill-group-title { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 1rem; font-family: 'JetBrains Mono', monospace; }
+    .skill-list { display: flex; flex-direction: column; gap: 0.4rem; }
+    .skill-item { font-size: 0.88rem; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; }
+    .skill-item::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--border); flex-shrink: 0; }
+    #contact { text-align: center; padding: 100px 0; }
+    .contact-links { display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; margin-top: 2rem; }
+    footer { border-top: 1px solid var(--border); padding: 1.5rem 2rem; text-align: center; font-size: 0.82rem; color: var(--muted); }
+    @media (max-width: 640px) { nav { padding: 0 1rem; } .nav-links { gap: 1.2rem; } .container { padding: 0 1.25rem; } section { padding: 60px 0; } #hero { padding: 70px 0 60px; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-logo">Jason <span>Arment</span></div>
+    <ul class="nav-links">
+      <li><a href="#featured">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <section id="hero">
+    <div class="container">
+      <div class="hero-eyebrow">// Data Scientist &amp; Data Analyst</div>
+      <h1 class="hero-name">Hi, I'm <span>Jason Arment</span></h1>
+      <p class="hero-tagline">I build end-to-end machine learning solutions that solve real business problems &mdash; from customer churn and NLP sentiment analysis to computer vision and time series forecasting.</p>
+      <div class="hero-actions">
+        <a href="#featured" class="btn btn-primary">View Projects</a>
+        <a href="https://github.com/Armentj" target="_blank" class="btn btn-outline">GitHub &rarr;</a>
+      </div>
+    </div>
+  </section>
+  <section id="featured">
+    <div class="container">
+      <div class="section-label">// Featured</div>
+      <h2 class="section-title">Top Projects</h2>
+      <p class="section-subtitle">Three projects that best represent my end-to-end data science capabilities, spanning classical ML, NLP, and deep learning.</p>
+      <div class="featured-grid">
+        <div class="project-card featured-1">
+          <div>
+            <div class="project-number">01 &mdash; End-to-End ML</div>
+            <div class="project-title">Telecom Customer Churn Prediction</div>
+            <div class="project-business">Business context: Telecom provider reducing subscriber churn</div>
+          </div>
+          <p class="project-desc">A complete three-part data science project &mdash; solution plan, implementation, and written report &mdash; predicting customer churn across four joined data tables. Covers EDA, feature engineering, class imbalance handling, and benchmarking Logistic Regression, Random Forest, and XGBoost.</p>
+          <div class="project-result"><span>Final result:</span> Logistic Regression &middot; AUC-ROC 0.837 &middot; Accuracy 73.3%</div>
+          <div class="project-footer">
+            <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Pandas</span><span class="tag">AUC-ROC</span></div>
+            <a class="project-link" href="https://github.com/Armentj/Data_projects_TripleTen/tree/main/telecom_customer_churn_prediction" target="_blank">View on GitHub &rarr;</a>
+          </div>
+        </div>
+        <div class="project-card featured-2">
+          <div>
+            <div class="project-number">02 &mdash; NLP</div>
+            <div class="project-title">NLP Movie Review Classification</div>
+            <div class="project-business">Business context: Film Junky Union &mdash; automated negative review detection</div>
+          </div>
+          <p class="project-desc">A progressive NLP pipeline benchmarking five models from a dummy classifier through TF-IDF with Logistic Regression and LightGBM, all the way to BERT transformer embeddings. Demonstrates the full spectrum of modern text classification with clear trade-off analysis.</p>
+          <div class="project-result"><span>Final result:</span> BERT embeddings &middot; F1 &ge; 0.85 &middot; threshold met</div>
+          <div class="project-footer">
+            <div class="tags"><span class="tag">BERT</span><span class="tag">TF-IDF</span><span class="tag">LightGBM</span><span class="tag">spaCy</span><span class="tag">NLTK</span></div>
+            <a class="project-link" href="https://github.com/Armentj/Data_projects_TripleTen/tree/main/nlp_movie_review_classification" target="_blank">View on GitHub &rarr;</a>
+          </div>
+        </div>
+        <div class="project-card featured-3">
+          <div>
+            <div class="project-number">03 &mdash; Computer Vision</div>
+            <div class="project-title">Age Detection &mdash; Computer Vision</div>
+            <div class="project-business">Business context: Good Seed Supermarket &mdash; automated age verification</div>
+          </div>
+          <p class="project-desc">A deep learning regression model trained on 7,600+ facial photographs to predict real age, built using ResNet50 transfer learning with a custom regression head. Trained on GPU for 20 epochs using ImageDataGenerator for data augmentation.</p>
+          <div class="project-result"><span>Final result:</span> ResNet50 &middot; Validation MAE &asymp; 6.7 &middot; threshold &le; 8</div>
+          <div class="project-footer">
+            <div class="tags"><span class="tag">TensorFlow</span><span class="tag">ResNet50</span><span class="tag">Keras</span><span class="tag">Transfer Learning</span><span class="tag">GPU</span></div>
+            <a class="project-link" href="https://github.com/Armentj/Data_projects_TripleTen/tree/main/age_detection_computer_vision" target="_blank">View on GitHub &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="projects">
+    <div class="container">
+      <div class="section-label">// Portfolio</div>
+      <h2 class="section-title">All Projects</h2>
+      <p class="section-subtitle">A full collection of data science and machine learning projects from the TripleTen program.</p>
+      <div class="all-projects-grid">
+        <div class="mini-card"><div class="mini-card-header"><div class="mini-title">Telecom Churn Prediction</div><span class="mini-icon">&#128201;</span></div><p class="mini-desc">End-to-end churn prediction across four joined tables. AUC-ROC 0.837.</p><div class="mini-tags"><span class="mini-tag">XGBoost</span><span class="mini-tag">Logistic Reg.</span><span class="mini-tag">AUC-ROC</span></div><a class="mini-link" href="https://github.com/Armentj/Data_projects_TripleTen/tree/main/telecom_customer_churn_prediction" target="_blank">View &rarr;</a></div>
+        <div class="mini-card"><div class="mini-card-header"><div class="mini-title">NLP Movie Review Classification</div><span class="mini-icon">&#127916;</span></div><p class="mini-desc">Sentiment classification pipeline from TF-IDF to BERT. F1 &ge; 0.85.</p><div class="mini-tags"><span class="mini-tag">BERT</span><span class="mini-tag">TF-IDF</span><span class="mini-tag">LightGBM</span></div><a class="mini-link" href="https://github.com/Armentj/Data_projects_TripleTen/tree/main/nlp_movie_review_classification" target="_blank">View &rarr;</a></div>
+        <div class="mini-card"><div class="mini-card-header"><div class="mini-title">Age Detection &mdash; CV</div><span class="mini-icon">&#128065;</span></div><p class="mini-desc">ResNet50 transfer learning for facial age regression. MAE &asymp; 6.7.</p><div class="mini-tags"><span class="mini-tag">ResNet50</span><span class="mini-tag">TensorFlow</span><span class="mini-tag">GPU</span></div><a class="mini-link" href="https://github.com/Armentj/Data_projects_TripleTen/tree/main/age_detection_computer_vision" target="_blank">View &rarr;</a></div>
+        <div class="mini-card"><div class="mini-card-header"><div class="mini-title">Used Car Price Prediction</div><span class="mini-icon">&#128663;</span></div><p class="mini-desc">Gradient boosting price estimator for Rusty Bargain. LightGBM RMSE &asymp; 912.</p><div class="mini-tags"><span class="mini-tag">LightGBM</span><span class="mini-tag">XGBoost</span><span class="mini-tag">RMSE</span></div><a class="mini-link" href="https://github.com/Armentj/Data_projects_TripleTen/tree/main/Used_Car_Price_Prediction" target="_blank">View &rarr;</a></div>
+        <div class="mini-card"><div class="mini-card-header"><div class="mini-title">Time Series Taxi Forecasting</div><span class="mini-icon">&#128661;</span></div><p class="mini-desc">Hourly taxi demand forecasting for Sweet Lift. Linear Regression RMSE &asymp; 47.</p><div class="mini-tags"><span class="mini-tag">Time Series</span><span class="mini-tag">Lag Features</span><span class="mini-tag">RMSE</span></div><a class="mini-link" href="https://github.com/Armentj/Data_projects_TripleTen/tree/main/Time_Series_Taxi_forecasting" target="_blank">View &rarr;</a></div>
+        <div class="mini-card"><div class="mini-card-header"><div class="mini-title">Customer Churn &mdash; Beta Bank</div><span class="mini-icon">&#127974;</span></div><p class="mini-desc">kNN classifier for bank churn with feature scaling. F1 = 0.94 at k=3.</p><div class="mini-tags"><span class="mini-tag">kNN</span><span class="mini-tag">Scaling</span><span class="mini-tag">F1</span></div><a class="mini-link" href="https://github.com/Armentj/Data_projects_TripleTen/tree/main/Customer_Churn_Classifier" target="_blank">View &rarr;</a></div>
+        <div class="mini-card"><div class="mini-card-header"><div class="mini-title">Gold Recovery Prediction</div><span class="mini-icon">&#9879;</span></div><p class="mini-desc">Industrial ML for Zyfra predicting gold recovery at two purification stages.</p><div class="mini-tags"><span class="mini-tag">Random Forest</span><span class="mini-tag">sMAPE</span><span class="mini-tag">Regression</span></div><a class="mini-link" href="https://github.com/Armentj/Data_projects_TripleTen/tree/main/Gold_Recovery_Prediction" target="_blank">View &rarr;</a></div>
+        <div class="mini-card"><div class="mini-card-header"><div class="mini-title">Oil Well Profitability</div><span class="mini-icon">&#128674;</span></div><p class="mini-desc">Bootstrap simulation to select the optimal region for 200 new oil wells.</p><div class="mini-tags"><span class="mini-tag">Bootstrap</span><span class="mini-tag">Risk Analysis</span><span class="mini-tag">Linear Reg.</span></div><a class="mini-link" href="https://github.com/Armentj/Data_projects_TripleTen/tree/main/Oil_Well_Profitability" target="_blank">View &rarr;</a></div>
+        <div class="mini-card"><div class="mini-card-header"><div class="mini-title">Insurance Benefits Prediction</div><span class="mini-icon">&#128274;</span></div><p class="mini-desc">kNN similarity, classification, linear regression, and privacy-preserving data obfuscation via matrix math.</p><div class="mini-tags"><span class="mini-tag">kNN</span><span class="mini-tag">Linear Algebra</span><span class="mini-tag">Obfuscation</span></div><a class="mini-link" href="https://github.com/Armentj/Data_projects_TripleTen/tree/main/Insurance_Benefits_ml" target="_blank">View &rarr;</a></div>
+        <div class="mini-card"><div class="mini-card-header"><div class="mini-title">Mobile Plan Classifier</div><span class="mini-icon">&#128241;</span></div><p class="mini-desc">Random Forest plan recommender for Megaline subscribers. 81% test accuracy.</p><div class="mini-tags"><span class="mini-tag">Random Forest</span><span class="mini-tag">Classification</span><span class="mini-tag">Grid Search</span></div><a class="mini-link" href="https://github.com/Armentj/Data_projects_TripleTen/tree/main/Mobile_Plan_Classifier" target="_blank">View &rarr;</a></div>
+        <div class="mini-card"><div class="mini-card-header"><div class="mini-title">Megaline Plan Revenue Analysis</div><span class="mini-icon">&#128202;</span></div><p class="mini-desc">Statistical hypothesis testing to determine which prepaid plan generates more revenue.</p><div class="mini-tags"><span class="mini-tag">Hypothesis Testing</span><span class="mini-tag">EDA</span><span class="mini-tag">Statistics</span></div><a class="mini-link" href="https://github.com/Armentj/Data_projects_TripleTen/tree/main/SDA_Project" target="_blank">View &rarr;</a></div>
+      </div>
+    </div>
+  </section>
+  <section id="skills">
+    <div class="container">
+      <div class="section-label">// Toolkit</div>
+      <h2 class="section-title">Skills &amp; Technologies</h2>
+      <p class="section-subtitle">Languages, libraries, and techniques used across projects.</p>
+      <div class="skills-grid">
+        <div class="skill-group"><div class="skill-group-title">Languages</div><div class="skill-list"><div class="skill-item">Python 3</div><div class="skill-item">SQL</div><div class="skill-item">Markdown</div></div></div>
+        <div class="skill-group"><div class="skill-group-title">Data &amp; Analysis</div><div class="skill-list"><div class="skill-item">Pandas</div><div class="skill-item">NumPy</div><div class="skill-item">SciPy</div><div class="skill-item">Statsmodels</div></div></div>
+        <div class="skill-group"><div class="skill-group-title">Machine Learning</div><div class="skill-list"><div class="skill-item">Scikit-learn</div><div class="skill-item">LightGBM</div><div class="skill-item">XGBoost</div><div class="skill-item">CatBoost</div></div></div>
+        <div class="skill-group"><div class="skill-group-title">Deep Learning &amp; NLP</div><div class="skill-list"><div class="skill-item">TensorFlow / Keras</div><div class="skill-item">Hugging Face BERT</div><div class="skill-item">spaCy</div><div class="skill-item">NLTK</div></div></div>
+        <div class="skill-group"><div class="skill-group-title">Visualization</div><div class="skill-list"><div class="skill-item">Matplotlib</div><div class="skill-item">Seaborn</div><div class="skill-item">Plotly</div></div></div>
+        <div class="skill-group"><div class="skill-group-title">Techniques</div><div class="skill-list"><div class="skill-item">Feature Engineering</div><div class="skill-item">Class Imbalance Handling</div><div class="skill-item">Hyperparameter Tuning</div><div class="skill-item">Cross-Validation</div><div class="skill-item">Transfer Learning</div><div class="skill-item">Time Series Forecasting</div><div class="skill-item">Hypothesis Testing</div><div class="skill-item">Bootstrap Simulation</div></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="container">
+      <div class="section-label">// Get in touch</div>
+      <h2 class="section-title">Let's Connect</h2>
+      <p class="section-subtitle" style="margin:0 auto 0;text-align:center;">Open to data scientist and data analyst roles. Feel free to reach out.</p>
+      <div class="contact-links">
+        <a href="mailto:Jasonarment@icloud.com" class="btn btn-primary">Email Me</a>
+        <a href="https://github.com/Armentj" target="_blank" class="btn btn-outline">GitHub</a>
+      </div>
+    </div>
+  </section>
+  <footer><p>&copy; 2026 Jason Arment &middot; Built with HTML &amp; CSS &middot; Hosted on GitHub Pages</p></footer>
+</body>
+                                                                                                                                                                                                                                                                 </html>
